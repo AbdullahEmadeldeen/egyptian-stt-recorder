@@ -1,0 +1,309 @@
+﻿prompt_id,prompt_text,family_id,category,review_status,usage
+p_e549864d277fda5f,اطفي تكييف المطبخ,direct_possession,complete,pending,train_candidate
+p_5e6a475522e8e092,اطفي تلفزيون أوضة النوم,direct_possession,complete,pending,train_candidate
+p_61042f0f7110c50e,اطفي مروحة أوضة الأطفال,direct_possession,complete,pending,train_candidate
+p_591cb9dcb670434c,اطفي مروحة الحمام,direct_possession,complete,pending,train_candidate
+p_8ec99c3937e8ad5e,اطفي نور أوضة الأطفال,direct_possession,complete,pending,train_candidate
+p_2bc100719371432d,اطفي نور المطبخ,direct_possession,complete,pending,train_candidate
+p_fdc447eebd801c44,افتح تكييف أوضة النوم,direct_possession,complete,pending,train_candidate
+p_8f0add3a12d2f038,افتح تلفزيون أوضة الأطفال,direct_possession,complete,pending,train_candidate
+p_f892fa80fd6cd97c,افتح تلفزيون الحمام,direct_possession,complete,pending,train_candidate
+p_3167d5df5edaaacb,افتح مروحة الصالة,direct_possession,complete,pending,train_candidate
+p_925f755125c13cac,افتح نور المطبخ,direct_possession,complete,pending,train_candidate
+p_da9b93d909eff0fd,اقفل تكييف الصالة,direct_possession,complete,pending,train_candidate
+p_e8597d4c0ccbffe8,اقفل مروحة أوضة الأطفال,direct_possession,complete,pending,train_candidate
+p_89adf76ec37de62c,اقفل مروحة الحمام,direct_possession,complete,pending,train_candidate
+p_19966b575da3a6df,شغل تكييف الحمام,direct_possession,complete,pending,train_candidate
+p_35bab9c99bede17b,شغل تلفزيون الحمام,direct_possession,complete,pending,train_candidate
+p_a764903c4e6a020d,شغل مروحة الصالة,direct_possession,complete,pending,train_candidate
+p_c0ab319e9923ab45,شغل مروحة المطبخ,direct_possession,complete,pending,train_candidate
+p_7dadf487503bbeff,شغل نور الصالة,direct_possession,complete,pending,train_candidate
+p_8013bf44c0326ecc,شغل نور المطبخ,direct_possession,complete,pending,train_candidate
+p_2f6ec80cd11a1fc6,اطفي التلفزيون في أوضة النوم,explicit_location,complete,pending,train_candidate
+p_76797aa380100fcc,اطفي المروحة في أوضة النوم,explicit_location,complete,pending,train_candidate
+p_45d9aa3c2df29ffa,اطفي المروحة في الصالة,explicit_location,complete,pending,train_candidate
+p_668eda0243f44eee,اطفي النور في الصالة,explicit_location,complete,pending,train_candidate
+p_224ea67877517c26,افتح التكييف في الصالة,explicit_location,complete,pending,train_candidate
+p_b8d222540a6fa995,افتح التكييف في المطبخ,explicit_location,complete,pending,train_candidate
+p_f6e799631de46b48,افتح التلفزيون في المطبخ,explicit_location,complete,pending,train_candidate
+p_32b9ea3b5a0cc40e,افتح المروحة في أوضة النوم,explicit_location,complete,pending,train_candidate
+p_c32eed917f81776e,افتح المروحة في المطبخ,explicit_location,complete,pending,train_candidate
+p_3cffaefd3a89910a,افتح النور في الحمام,explicit_location,complete,pending,train_candidate
+p_130c74c0fcc887a9,افتح النور في المطبخ,explicit_location,complete,pending,train_candidate
+p_04892e383bb8f08a,اقفل التكييف في أوضة النوم,explicit_location,complete,pending,train_candidate
+p_7bd6f25ddfead48a,اقفل المروحة في أوضة النوم,explicit_location,complete,pending,train_candidate
+p_3c330e513e022980,اقفل المروحة في الصالة,explicit_location,complete,pending,train_candidate
+p_ab252416caaa4461,اقفل النور في الحمام,explicit_location,complete,pending,train_candidate
+p_334f015a9139dbc2,اقفل النور في الصالة,explicit_location,complete,pending,train_candidate
+p_b0db298fcd8894cd,شغل التكييف في الصالة,explicit_location,complete,pending,train_candidate
+p_8c954e37dddc107b,شغل التلفزيون في أوضة النوم,explicit_location,complete,pending,train_candidate
+p_bf33ccd505a2c3e4,شغل التلفزيون في المطبخ,explicit_location,complete,pending,train_candidate
+p_3bd1a9204833aea6,شغل النور في أوضة النوم,explicit_location,complete,pending,train_candidate
+p_35ba45475873ec54,اطفي النور بتاع أوضة الأطفال,light_betaa,complete,pending,train_candidate
+p_e8d2c778dba76c9e,اطفي النور بتاع أوضة النوم,light_betaa,complete,pending,train_candidate
+p_e93e91adfcb9a669,اطفي النور بتاع الحمام,light_betaa,complete,pending,train_candidate
+p_ca22e531a4da0190,اطفي النور بتاع الصالة,light_betaa,complete,pending,train_candidate
+p_52ad91c2fc7f0f1e,اطفي النور بتاع المطبخ,light_betaa,complete,pending,train_candidate
+p_7b8bcf378602bf89,اقفل النور بتاع أوضة الأطفال,light_betaa,complete,pending,train_candidate
+p_a233011dfa419426,اقفل النور بتاع أوضة النوم,light_betaa,complete,pending,train_candidate
+p_d56d2996f5e1fb64,اقفل النور بتاع الحمام,light_betaa,complete,pending,train_candidate
+p_702c2893bbf4a3fe,اقفل النور بتاع الصالة,light_betaa,complete,pending,train_candidate
+p_e21bfb9cd32d82c6,اقفل النور بتاع المطبخ,light_betaa,complete,pending,train_candidate
+p_d18daf689c38d3f7,شغل النور بتاع أوضة الأطفال,light_betaa,complete,pending,train_candidate
+p_484c9689adcd17dc,شغل النور بتاع أوضة النوم,light_betaa,complete,pending,train_candidate
+p_46c02f3b3845b117,شغل النور بتاع الحمام,light_betaa,complete,pending,train_candidate
+p_4422e7e7b58c66ce,شغل النور بتاع الصالة,light_betaa,complete,pending,train_candidate
+p_56f5054b8e8fb5ce,شغل النور بتاع المطبخ,light_betaa,complete,pending,train_candidate
+p_73358fc57e81ea2d,ولع النور بتاع أوضة الأطفال,light_betaa,complete,pending,train_candidate
+p_5b99f7825205b91d,ولع النور بتاع أوضة النوم,light_betaa,complete,pending,train_candidate
+p_f4246ad7d6644159,ولع النور بتاع الحمام,light_betaa,complete,pending,train_candidate
+p_e190cbc29d510a2b,ولع النور بتاع الصالة,light_betaa,complete,pending,train_candidate
+p_e26f6347ff603346,ولع النور بتاع المطبخ,light_betaa,complete,pending,train_candidate
+p_4694c5e044996e87,اطفي المروحة بتاعة أوضة الأطفال,fan_betaet,complete,pending,train_candidate
+p_a805c9408fec3c5c,اطفي المروحة بتاعة أوضة النوم,fan_betaet,complete,pending,train_candidate
+p_531c873583d95d77,اطفي المروحة بتاعة الحمام,fan_betaet,complete,pending,train_candidate
+p_06a989aef21041a5,اطفي المروحة بتاعة الصالة,fan_betaet,complete,pending,train_candidate
+p_86e1d82ce61c3bd4,اطفي المروحة بتاعة المطبخ,fan_betaet,complete,pending,train_candidate
+p_a4d07a8e2d40737a,افتح المروحة بتاعة أوضة الأطفال,fan_betaet,complete,pending,train_candidate
+p_2c358fccc1408ed0,افتح المروحة بتاعة أوضة النوم,fan_betaet,complete,pending,train_candidate
+p_86372e0b413fe672,افتح المروحة بتاعة الحمام,fan_betaet,complete,pending,train_candidate
+p_4f656e7bbca8860f,افتح المروحة بتاعة الصالة,fan_betaet,complete,pending,train_candidate
+p_21b5bff6ae1a4e29,افتح المروحة بتاعة المطبخ,fan_betaet,complete,pending,train_candidate
+p_beb251d7e459836a,اقفل المروحة بتاعة أوضة الأطفال,fan_betaet,complete,pending,train_candidate
+p_e3ac1e698f8dd015,اقفل المروحة بتاعة أوضة النوم,fan_betaet,complete,pending,train_candidate
+p_8a1049bf298b8cbc,اقفل المروحة بتاعة الحمام,fan_betaet,complete,pending,train_candidate
+p_2ff123d4f41b2566,اقفل المروحة بتاعة الصالة,fan_betaet,complete,pending,train_candidate
+p_ec4d6b4faf6f74ce,اقفل المروحة بتاعة المطبخ,fan_betaet,complete,pending,train_candidate
+p_aacf1231a251e8d2,شغل المروحة بتاعة أوضة الأطفال,fan_betaet,complete,pending,train_candidate
+p_123c0939b3496406,شغل المروحة بتاعة أوضة النوم,fan_betaet,complete,pending,train_candidate
+p_e07cd6d884623a42,شغل المروحة بتاعة الحمام,fan_betaet,complete,pending,train_candidate
+p_de0452d5d4e36bab,شغل المروحة بتاعة الصالة,fan_betaet,complete,pending,train_candidate
+p_8ecb9fe19cf4b11f,شغل المروحة بتاعة المطبخ,fan_betaet,complete,pending,train_candidate
+p_03c97341d96a0d55,لو سمحت اطفي تكييف أوضة الأطفال,polite_direct,polite,pending,train_candidate
+p_03a9149359846e90,لو سمحت اطفي تكييف أوضة النوم,polite_direct,polite,pending,train_candidate
+p_0449a003737dafac,لو سمحت اطفي تلفزيون أوضة النوم,polite_direct,polite,pending,train_candidate
+p_6df5dfd83e660e39,لو سمحت اطفي مروحة أوضة الأطفال,polite_direct,polite,pending,train_candidate
+p_000a295753cb9b47,لو سمحت اطفي مروحة المطبخ,polite_direct,polite,pending,train_candidate
+p_7cce2f4e62a66487,لو سمحت اطفي نور أوضة الأطفال,polite_direct,polite,pending,train_candidate
+p_8c6a418a75136f4b,لو سمحت افتح تكييف أوضة النوم,polite_direct,polite,pending,train_candidate
+p_9cad379cbd26fd67,لو سمحت افتح تكييف المطبخ,polite_direct,polite,pending,train_candidate
+p_aee09598af7d6fe4,لو سمحت افتح تلفزيون الصالة,polite_direct,polite,pending,train_candidate
+p_ec51cdf7eb05d12c,لو سمحت افتح تلفزيون المطبخ,polite_direct,polite,pending,train_candidate
+p_a6a53582b2941500,لو سمحت افتح مروحة أوضة الأطفال,polite_direct,polite,pending,train_candidate
+p_278fd122b8c828bb,لو سمحت افتح مروحة أوضة النوم,polite_direct,polite,pending,train_candidate
+p_05ac42851084765e,لو سمحت افتح مروحة الحمام,polite_direct,polite,pending,train_candidate
+p_828e73c9a8fdba19,لو سمحت افتح نور أوضة الأطفال,polite_direct,polite,pending,train_candidate
+p_5f1e179c551bbc74,لو سمحت افتح نور أوضة النوم,polite_direct,polite,pending,train_candidate
+p_2c1af0d698a67e0f,لو سمحت افتح نور المطبخ,polite_direct,polite,pending,train_candidate
+p_ebc634e6ae3ea7ea,لو سمحت اقفل تكييف أوضة النوم,polite_direct,polite,pending,train_candidate
+p_0dfe3626e6f859c2,لو سمحت اقفل مروحة أوضة النوم,polite_direct,polite,pending,train_candidate
+p_d503f89470d2e5e2,لو سمحت شغل مروحة أوضة الأطفال,polite_direct,polite,pending,train_candidate
+p_e0a5c080e76de626,لو سمحت شغل مروحة المطبخ,polite_direct,polite,pending,train_candidate
+p_c700e452fd668887,من فضلك اطفي التكييف في أوضة النوم,polite_location,polite,pending,train_candidate
+p_9d701cfabbffea53,من فضلك اطفي التكييف في الصالة,polite_location,polite,pending,train_candidate
+p_6f7c1f71d3b2a6a5,من فضلك اطفي التلفزيون في أوضة الأطفال,polite_location,polite,pending,train_candidate
+p_f95be2c55d9235dd,من فضلك اطفي التلفزيون في أوضة النوم,polite_location,polite,pending,train_candidate
+p_3fd1898704536c95,من فضلك اطفي المروحة في الحمام,polite_location,polite,pending,train_candidate
+p_d96d3b5f2fbc3abc,من فضلك اطفي النور في الصالة,polite_location,polite,pending,train_candidate
+p_c149a09a56aaf759,من فضلك افتح التكييف في أوضة الأطفال,polite_location,polite,pending,train_candidate
+p_b3332db5e8c6cb44,من فضلك افتح التكييف في المطبخ,polite_location,polite,pending,train_candidate
+p_456255a921bd9162,من فضلك افتح المروحة في الصالة,polite_location,polite,pending,train_candidate
+p_1e5a3ebb97e05df5,من فضلك افتح النور في الحمام,polite_location,polite,pending,train_candidate
+p_efd58bb2c5cf9b07,من فضلك افتح النور في المطبخ,polite_location,polite,pending,train_candidate
+p_2173f231f29f6ab1,من فضلك اقفل التكييف في المطبخ,polite_location,polite,pending,train_candidate
+p_9e8bcb040a7e279a,من فضلك اقفل التلفزيون في أوضة النوم,polite_location,polite,pending,train_candidate
+p_5f6c5a2b11ed1ade,من فضلك اقفل المروحة في أوضة الأطفال,polite_location,polite,pending,train_candidate
+p_d911a0aa5ddac4f9,من فضلك اقفل النور في الحمام,polite_location,polite,pending,train_candidate
+p_24b5942d13745658,من فضلك شغل التكييف في أوضة النوم,polite_location,polite,pending,train_candidate
+p_a751cb6b513db823,من فضلك شغل التلفزيون في الصالة,polite_location,polite,pending,train_candidate
+p_da26a6a205ccdb7a,من فضلك شغل التلفزيون في المطبخ,polite_location,polite,pending,train_candidate
+p_82b4ae2ae091a176,من فضلك شغل المروحة في الحمام,polite_location,polite,pending,train_candidate
+p_3345907b0aa9907b,من فضلك شغل المروحة في الصالة,polite_location,polite,pending,train_candidate
+p_5b3a3b276eb440cc,عايز نور أوضة الأطفال يشتغل,indirect_light,indirect,pending,train_candidate
+p_7cbe057aca04e21a,عايز نور أوضة النوم يشتغل,indirect_light,indirect,pending,train_candidate
+p_664ff8ba1530e120,عايز نور الحمام يشتغل,indirect_light,indirect,pending,train_candidate
+p_c02593884d3510e2,عايز نور الصالة يشتغل,indirect_light,indirect,pending,train_candidate
+p_0cc4a7328aa24d11,عايز نور المطبخ يشتغل,indirect_light,indirect,pending,train_candidate
+p_d1c2115182dfb058,عايز المروحة في أوضة الأطفال تشتغل,indirect_fan,indirect,pending,train_candidate
+p_4582ff750394dd95,عايز المروحة في أوضة النوم تشتغل,indirect_fan,indirect,pending,train_candidate
+p_5d1e6a7515f1014e,عايز المروحة في الحمام تشتغل,indirect_fan,indirect,pending,train_candidate
+p_3e2c11e179e7ff32,عايز المروحة في الصالة تشتغل,indirect_fan,indirect,pending,train_candidate
+p_fe7b75283e3f4a45,عايز المروحة في المطبخ تشتغل,indirect_fan,indirect,pending,train_candidate
+p_65d7b045dcb1211d,اطفي التكييف,missing_room,incomplete,pending,train_candidate
+p_986a996d9fc636b5,اطفي التلفزيون,missing_room,incomplete,pending,train_candidate
+p_684de3c2be1708eb,اطفي المروحة,missing_room,incomplete,pending,train_candidate
+p_d177181e696f9b94,اطفي النور,missing_room,incomplete,pending,train_candidate
+p_4e3711826ac60327,افتح التكييف,missing_room,incomplete,pending,train_candidate
+p_eded38f452b0eb1d,افتح التلفزيون,missing_room,incomplete,pending,train_candidate
+p_58b8353556c3d5f9,افتح المروحة,missing_room,incomplete,pending,train_candidate
+p_97d29247223860a8,افتح النور,missing_room,incomplete,pending,train_candidate
+p_3d08ee1675c55e0c,اقفل التكييف,missing_room,incomplete,pending,train_candidate
+p_f4e6f4464c683b3f,اقفل التلفزيون,missing_room,incomplete,pending,train_candidate
+p_cf42aba0390a8635,اقفل المروحة,missing_room,incomplete,pending,train_candidate
+p_765713d2d23795b9,اقفل النور,missing_room,incomplete,pending,train_candidate
+p_fc5a6aa8a3e45036,شغل التكييف,missing_room,incomplete,pending,train_candidate
+p_b0f7cd33fc5cccac,شغل التلفزيون,missing_room,incomplete,pending,train_candidate
+p_b1233055654da836,شغل المروحة,missing_room,incomplete,pending,train_candidate
+p_6729f98c6dd48a41,شغل النور,missing_room,incomplete,pending,train_candidate
+p_305c3939c6a4066c,متشغلش تكييف أوضة النوم,negation_direct,negation,pending,train_candidate
+p_5ffa8c7f4d6f507b,متشغلش تكييف الحمام,negation_direct,negation,pending,train_candidate
+p_716b67c8600c7a9f,متشغلش تلفزيون الصالة,negation_direct,negation,pending,train_candidate
+p_0a183008ad6fc3fa,متشغلش تلفزيون المطبخ,negation_direct,negation,pending,train_candidate
+p_82cf8ae1e73039c5,متشغلش مروحة الصالة,negation_direct,negation,pending,train_candidate
+p_dc67e27b916631e9,متشغلش نور الحمام,negation_direct,negation,pending,train_candidate
+p_17ffb802d2b1012e,متشغلش نور الصالة,negation_direct,negation,pending,train_candidate
+p_8d7dc0f1f5e00f4b,متطفيش تكييف الحمام,negation_direct,negation,pending,train_candidate
+p_83012d3a53d03ea1,متطفيش تكييف الصالة,negation_direct,negation,pending,train_candidate
+p_b98cef33e34fffe1,متطفيش تكييف المطبخ,negation_direct,negation,pending,train_candidate
+p_d14eab73c08be318,متطفيش مروحة أوضة الأطفال,negation_direct,negation,pending,train_candidate
+p_085f39ff8ce0ae04,متطفيش مروحة الصالة,negation_direct,negation,pending,train_candidate
+p_931b83e65c638635,متطفيش نور أوضة الأطفال,negation_direct,negation,pending,train_candidate
+p_08f59b73eb4a886b,متطفيش نور الصالة,negation_direct,negation,pending,train_candidate
+p_5336e0e3a9f4ba03,متقفلش تكييف الصالة,negation_direct,negation,pending,train_candidate
+p_5381b3d6ba892d25,متقفلش تلفزيون الحمام,negation_direct,negation,pending,train_candidate
+p_860ff4348eb3cf13,متقفلش تلفزيون المطبخ,negation_direct,negation,pending,train_candidate
+p_e25f00a59bc600fb,متقفلش مروحة أوضة النوم,negation_direct,negation,pending,train_candidate
+p_9d9ed697bc0d0194,متقفلش مروحة الصالة,negation_direct,negation,pending,train_candidate
+p_a4734e5e822c0362,متقفلش نور المطبخ,negation_direct,negation,pending,train_candidate
+p_3af476908d6a2182,متشغلش التكييف في الحمام,negation_location,negation,pending,train_candidate
+p_c526c0a968a73cbe,متشغلش التلفزيون في أوضة الأطفال,negation_location,negation,pending,train_candidate
+p_dd3e41609c5df323,متشغلش التلفزيون في الحمام,negation_location,negation,pending,train_candidate
+p_53b93562ef392476,متشغلش التلفزيون في المطبخ,negation_location,negation,pending,train_candidate
+p_436e80f55bd00dc1,متشغلش المروحة في الحمام,negation_location,negation,pending,train_candidate
+p_a55bb8e48384c5bd,متشغلش النور في الصالة,negation_location,negation,pending,train_candidate
+p_848e9643a499f28c,متطفيش التكييف في أوضة النوم,negation_location,negation,pending,train_candidate
+p_234b4be2c5a38c9b,متطفيش التكييف في المطبخ,negation_location,negation,pending,train_candidate
+p_29208ea42d72a1be,متطفيش التلفزيون في أوضة النوم,negation_location,negation,pending,train_candidate
+p_3e075197066538b9,متطفيش التلفزيون في الحمام,negation_location,negation,pending,train_candidate
+p_b6dc023d72aa99e3,متطفيش التلفزيون في المطبخ,negation_location,negation,pending,train_candidate
+p_af26d4a811b0d310,متطفيش المروحة في أوضة النوم,negation_location,negation,pending,train_candidate
+p_1ded9eb5c474dd56,متطفيش المروحة في الصالة,negation_location,negation,pending,train_candidate
+p_a07dcd4e8ed85c03,متطفيش النور في الصالة,negation_location,negation,pending,train_candidate
+p_8933e9c649a640c6,متقفلش التكييف في أوضة الأطفال,negation_location,negation,pending,train_candidate
+p_2a3409ec5d97db5e,متقفلش التكييف في المطبخ,negation_location,negation,pending,train_candidate
+p_54631bd52dfc57f5,متقفلش التلفزيون في أوضة النوم,negation_location,negation,pending,train_candidate
+p_ca3d9bfccf94426e,متقفلش النور في أوضة الأطفال,negation_location,negation,pending,train_candidate
+p_7da91b930b8639b1,متقفلش النور في الحمام,negation_location,negation,pending,train_candidate
+p_5202d5d49e84a67e,متقفلش النور في الصالة,negation_location,negation,pending,train_candidate
+p_7494e7e06b134518,هو نور أوضة الأطفال شغال,question_light,question,pending,train_candidate
+p_5f70b9c22f28be86,هو نور أوضة النوم شغال,question_light,question,pending,train_candidate
+p_00944a1bc5e79ce5,هو نور الحمام شغال,question_light,question,pending,train_candidate
+p_16a286665c85bb72,هو نور الصالة شغال,question_light,question,pending,train_candidate
+p_c7476668e2ef9dc6,هو نور المطبخ شغال,question_light,question,pending,train_candidate
+p_96ea0575fe94fd80,هي مروحة أوضة الأطفال شغالة,question_fan,question,pending,train_candidate
+p_f1f45b175d39a522,هي مروحة أوضة النوم شغالة,question_fan,question,pending,train_candidate
+p_e9d74381af43f7cb,هي مروحة الحمام شغالة,question_fan,question,pending,train_candidate
+p_ff3c52c8772c6a4d,هي مروحة الصالة شغالة,question_fan,question,pending,train_candidate
+p_d2204cf487614637,هي مروحة المطبخ شغالة,question_fan,question,pending,train_candidate
+p_1957af851331e4e9,نور أوضة الأطفال مطفي,statement_light,statement,pending,train_candidate
+p_3ae43f187704b2fe,نور أوضة النوم مطفي,statement_light,statement,pending,train_candidate
+p_43cb813207908e8b,نور الحمام مطفي,statement_light,statement,pending,train_candidate
+p_2252666cd56ab0e5,نور الصالة مطفي,statement_light,statement,pending,train_candidate
+p_2297e614f480e0dc,نور المطبخ مطفي,statement_light,statement,pending,train_candidate
+p_b38486b2a9a8b9f2,قلل إضاءة أوضة الأطفال,relative_light,relative,pending,train_candidate
+p_ab7f7ae2a6cb1e15,قلل إضاءة أوضة النوم,relative_light,relative,pending,train_candidate
+p_4c08b7a65bef1d0c,قلل إضاءة الحمام,relative_light,relative,pending,train_candidate
+p_1cbbecc89089c09e,قلل إضاءة الصالة,relative_light,relative,pending,train_candidate
+p_bf6941a412fe34d3,قلل إضاءة المطبخ,relative_light,relative,pending,train_candidate
+p_4d758626bb5659b7,زود سرعة مروحة أوضة الأطفال,relative_fan,relative,pending,train_candidate
+p_1c09ddb44e4a2351,زود سرعة مروحة أوضة النوم,relative_fan,relative,pending,train_candidate
+p_d8911f8c38570088,زود سرعة مروحة الحمام,relative_fan,relative,pending,train_candidate
+p_ff4b213c47f1fdcf,زود سرعة مروحة الصالة,relative_fan,relative,pending,train_candidate
+p_cd1f246fba9ae39b,زود سرعة مروحة المطبخ,relative_fan,relative,pending,train_candidate
+p_96a5a048f0852225,خلي حرارة تكييف أوضة الأطفال على تلاتين,temperature,number,pending,train_candidate
+p_59a49afcb3748fdb,خلي حرارة تكييف أوضة الأطفال على ستاشر,temperature,number,pending,train_candidate
+p_f1b467297ed2f118,خلي حرارة تكييف أوضة الأطفال على واحد وتلاتين,temperature,number,pending,train_candidate
+p_0c93cf98aed67ea5,خلي حرارة تكييف أوضة النوم على اتنين وعشرين,temperature,number,pending,train_candidate
+p_e20d50850cff283b,خلي حرارة تكييف أوضة النوم على تلاتين,temperature,number,pending,train_candidate
+p_d84864066f42e367,خلي حرارة تكييف أوضة النوم على ستاشر,temperature,number,pending,train_candidate
+p_1d7d0e0baeef7ad3,خلي حرارة تكييف أوضة النوم على عشرين,temperature,number,pending,train_candidate
+p_ad4d70fcef15da47,خلي حرارة تكييف أوضة النوم على واحد وتلاتين,temperature,number,pending,train_candidate
+p_92c08af1cb8768ac,خلي حرارة تكييف الحمام على تلاتين,temperature,number,pending,train_candidate
+p_3161e56139ee4a3c,خلي حرارة تكييف الحمام على خمسة وعشرين,temperature,number,pending,train_candidate
+p_411d2b3ee1049b40,خلي حرارة تكييف الحمام على عشرين,temperature,number,pending,train_candidate
+p_8a11be0ef4d9d86b,خلي حرارة تكييف الحمام على واحد وتلاتين,temperature,number,pending,train_candidate
+p_abfa5ac3e3b4200b,خلي حرارة تكييف الصالة على اتنين وعشرين,temperature,number,pending,train_candidate
+p_faa9faaada0512c3,خلي حرارة تكييف الصالة على ستاشر,temperature,number,pending,train_candidate
+p_27347af5270d9e39,خلي حرارة تكييف الصالة على عشرين,temperature,number,pending,train_candidate
+p_ab2e28c1b15873e5,خلي حرارة تكييف الصالة على واحد وتلاتين,temperature,number,pending,train_candidate
+p_cf2bc573f6338a99,خلي حرارة تكييف المطبخ على اتنين وعشرين,temperature,number,pending,train_candidate
+p_2361c4204aefab87,خلي حرارة تكييف المطبخ على ستاشر,temperature,number,pending,train_candidate
+p_c9330e05a668a6e5,خلي حرارة تكييف المطبخ على عشرين,temperature,number,pending,train_candidate
+p_ae32ab1114b30b22,خلي حرارة تكييف المطبخ على واحد وتلاتين,temperature,number,pending,train_candidate
+p_ebbec694b616a15d,خلي صوت تلفزيون أوضة الأطفال على اتنين,volume,number,pending,train_candidate
+p_de4eba01749208fb,خلي صوت تلفزيون أوضة الأطفال على خمسة,volume,number,pending,train_candidate
+p_eb990809788b78d5,خلي صوت تلفزيون أوضة الأطفال على عشرة,volume,number,pending,train_candidate
+p_8df2f2e4da5d7662,خلي صوت تلفزيون أوضة الأطفال على واحد,volume,number,pending,train_candidate
+p_c40bb37245c937e1,خلي صوت تلفزيون أوضة النوم على اتنين,volume,number,pending,train_candidate
+p_a2229959d4c73f59,خلي صوت تلفزيون أوضة النوم على خمسة,volume,number,pending,train_candidate
+p_f87eb16748edcd12,خلي صوت تلفزيون أوضة النوم على عشرة,volume,number,pending,train_candidate
+p_6a48f0e69d0f4e2a,خلي صوت تلفزيون أوضة النوم على واحد,volume,number,pending,train_candidate
+p_c3cfd6aad058f738,خلي صوت تلفزيون الحمام على اتنين,volume,number,pending,train_candidate
+p_f7b1b02bf9823a1b,خلي صوت تلفزيون الحمام على خمسة,volume,number,pending,train_candidate
+p_c89e7fb6cfaf287b,خلي صوت تلفزيون الحمام على عشرة,volume,number,pending,train_candidate
+p_09f56f91334a2309,خلي صوت تلفزيون الحمام على واحد,volume,number,pending,train_candidate
+p_a783b41997fa0514,خلي صوت تلفزيون الصالة على اتنين,volume,number,pending,train_candidate
+p_cca1eed7f06b8756,خلي صوت تلفزيون الصالة على خمسة,volume,number,pending,train_candidate
+p_9e182e8b79a3f033,خلي صوت تلفزيون الصالة على عشرة,volume,number,pending,train_candidate
+p_480bc671e09ef847,خلي صوت تلفزيون الصالة على واحد,volume,number,pending,train_candidate
+p_dd4ed220e867d2b5,خلي صوت تلفزيون المطبخ على اتنين,volume,number,pending,train_candidate
+p_0c24265d0a11b404,خلي صوت تلفزيون المطبخ على خمسة,volume,number,pending,train_candidate
+p_3e9da5cdc8beccd1,خلي صوت تلفزيون المطبخ على عشرة,volume,number,pending,train_candidate
+p_4719fdc789af057a,خلي صوت تلفزيون المطبخ على واحد,volume,number,pending,train_candidate
+p_a6283df543ba8615,اطفي نور غرفة رقم أربعة,numbered_room,number,pending,train_candidate
+p_bdfbac13912881f2,اطفي نور غرفة رقم اتنين,numbered_room,number,pending,train_candidate
+p_59f4841cb62ce53e,اطفي نور غرفة رقم تلاتة,numbered_room,number,pending,train_candidate
+p_0a8391546b3b3b1e,اطفي نور غرفة رقم واحد,numbered_room,number,pending,train_candidate
+p_690b13a14079e966,اقفل نور غرفة رقم أربعة,numbered_room,number,pending,train_candidate
+p_02258f03ae08af96,اقفل نور غرفة رقم اتنين,numbered_room,number,pending,train_candidate
+p_f3d1b7629ea53ef9,اقفل نور غرفة رقم تلاتة,numbered_room,number,pending,train_candidate
+p_b16967f8ee5d8756,اقفل نور غرفة رقم واحد,numbered_room,number,pending,train_candidate
+p_25ee2389b4332996,شغل نور غرفة رقم أربعة,numbered_room,number,pending,train_candidate
+p_32d06f2cdf94ba56,شغل نور غرفة رقم اتنين,numbered_room,number,pending,train_candidate
+p_876ef19bddb7404c,شغل نور غرفة رقم تلاتة,numbered_room,number,pending,train_candidate
+p_43905e1e8dd99e3f,شغل نور غرفة رقم واحد,numbered_room,number,pending,train_candidate
+p_bbc928593acf1228,ولع نور غرفة رقم أربعة,numbered_room,number,pending,train_candidate
+p_d2d76b277617a195,ولع نور غرفة رقم اتنين,numbered_room,number,pending,train_candidate
+p_5cec1de64be6f003,ولع نور غرفة رقم تلاتة,numbered_room,number,pending,train_candidate
+p_6e34d9b0a65cb86f,ولع نور غرفة رقم واحد,numbered_room,number,pending,train_candidate
+p_2e8dcdcaea002425,اطفي التكييف بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_6ae8434f2bce6a2c,اطفي التلفزيون بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_b7f2cd3d8e9e6e85,اطفي المروحة بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_f5eeeb2a29b9fa31,اطفي النور بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_f10ae88a119fbd4b,افتح التكييف بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_999032b5c6158607,افتح التلفزيون بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_b8ce384e74fbf04a,افتح المروحة بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_75f10344b0349bbe,افتح النور بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_2619f9a16d88445f,اقفل التكييف بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_3bb4a7165f40fa60,اقفل التلفزيون بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_62e0494835e19d7d,اقفل المروحة بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_863765c888ffd1fd,اقفل النور بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_9b79c5be855bedbc,شغل التكييف بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_f518e775a4971b15,شغل التلفزيون بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_45ed18e980d6b1df,شغل المروحة بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_bb9fe35478ca255f,شغل النور بعد خمس دقايق,deferred,timing,pending,train_candidate
+p_dfa8911eb9c3979d,شغل نور أوضة الأطفال واقفل المروحة,multiple,multiple_commands,pending,train_candidate
+p_c7c32b5d522cc75a,شغل نور أوضة النوم واقفل المروحة,multiple,multiple_commands,pending,train_candidate
+p_a9786161ab99d328,شغل نور الحمام واقفل المروحة,multiple,multiple_commands,pending,train_candidate
+p_d19de9508e030d3e,شغل نور الصالة واقفل المروحة,multiple,multiple_commands,pending,train_candidate
+p_8c47b3a3ed7075e5,شغل نور المطبخ واقفل المروحة,multiple,multiple_commands,pending,train_candidate
+p_31d74c932a05fa03,اطفيه,authored_incomplete,incomplete,pending,train_candidate
+p_e36eb5dda26b2375,شغلها,authored_incomplete,incomplete,pending,train_candidate
+p_236ccb41e9758bdc,اقفل,authored_incomplete,incomplete,pending,train_candidate
+p_94dc3fbfa5629732,النور,authored_incomplete,incomplete,pending,train_candidate
+p_1ad84b890961b344,في الصالة,authored_incomplete,incomplete,pending,train_candidate
+p_b529f8696878abf2,لا متشغلش النور,authored_negation,negation,pending,train_candidate
+p_4179790ad0c07eb1,بلاش تطفي النور,authored_negation,negation,pending,train_candidate
+p_7c60c2f8d39f38ec,ما تقفلش المروحة,authored_negation,negation,pending,train_candidate
+p_cd9eb1482952e42f,عايز النور يطفي,authored_indirect,indirect,pending,train_candidate
+p_9c8ccfe546777862,ممكن تشغل نور الصالة,authored_polite,polite,pending,train_candidate
+p_f8fea6653097f7e7,عايزك توطي صوت التلفزيون,authored_relative,relative,pending,train_candidate
+p_d24ad740ff8e10eb,افتح الشباك,authored_other_device,other_device,pending,train_candidate
+p_8b14bc1528bdf122,شغل الغسالة,authored_other_device,other_device,pending,train_candidate
+p_a965fe1209f804ae,اقفل السخان,authored_other_device,other_device,pending,train_candidate
+p_f3fe172917392866,غير لون النور للأزرق,authored_other_setting,other_setting,pending,train_candidate
+p_5d01d0f57aa5aa34,خلي حرارة التكييف على عشرة,authored_other_setting,other_setting,pending,train_candidate
+p_39ac2cbee2c6d3d2,الجو جميل النهاردة,authored_unrelated,unrelated,pending,train_candidate
+p_5de9f9e71e03fb6d,الساعة كام,authored_unrelated,unrelated,pending,train_candidate
+p_3b8bf8619a8c85c4,أنا عايز أعرف حالة النور,authored_question,question,pending,train_candidate
+p_456f200a4dae012e,شغل النور لا اقفل النور,authored_self_correction,self_correction,pending,train_candidate

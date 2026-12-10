@@ -1,0 +1,6 @@
+.streamlit/secrets.toml
+local_recordings/
+__pycache__/
+*.pyc
+client_secret*.json
+token*.json
