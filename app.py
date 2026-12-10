@@ -1,4 +1,4 @@
-"""Anonymous Egyptian Arabic Voice Recorder connected to Google Drive."""
+"""مسجل الصوت المصري المجهول — مرتبط بجوجل درايف."""
 
 from __future__ import annotations
 
@@ -7,7 +7,7 @@ from pathlib import Path
 
 import streamlit as st
 
-from audio_utils import ProcessedAudio, decode_base64_wav, normalize_wav_bytes
+from audio_utils import ProcessedAudio, decode_base64_wav
 from drive_storage import AGE_GROUPS, GoogleDriveStorage, LocalRecordingStorage, StorageBackend
 from prompts import PromptItem, load_prompts, select_next_prompt
 from timed_recorder import timed_recorder
@@ -34,11 +34,11 @@ def get_storage() -> tuple[StorageBackend, str | None]:
             return backend, None
         except Exception as exc:  # pragma: no cover - runtime credential check
             local = LocalRecordingStorage(APP_DIR / "local_recordings")
-            return local, f"Google Drive connection failed ({exc}); saving locally instead."
+            return local, f"تعذر الاتصال بجوجل درايف ({exc})؛ يتم الحفظ محلياً مؤقتاً."
 
     return (
         LocalRecordingStorage(APP_DIR / "local_recordings"),
-        "Google Drive secrets not configured yet; saving locally in recorder/local_recordings/.",
+        "إعدادات جوجل درايف غير مضافة بعد؛ يتم الحفظ محلياً في local_recordings/.",
     )
 
 
@@ -51,11 +51,11 @@ def _refresh_counts(storage: StorageBackend) -> Counter[str]:
     return st.session_state.recorded_counts
 
 
-def _pick_new_prompt(prompts: list[PromptItem], counts: Counter[str], mode: str) -> None:
+def _pick_new_prompt(prompts: list[PromptItem], counts: Counter[str]) -> None:
     seen: set[str] = st.session_state.setdefault("seen_prompt_ids", set())
     if len(seen) >= len(prompts):
         seen.clear()
-    chosen = select_next_prompt(prompts, counts, session_seen_ids=seen, mode=mode)
+    chosen = select_next_prompt(prompts, counts, session_seen_ids=seen, mode="balanced_random")
     seen.add(chosen.prompt_id)
     st.session_state.current_prompt = chosen
     st.session_state.last_processed_capture_id = None
@@ -69,10 +69,9 @@ def _save_and_advance(
     age_group: str,
     counts: Counter[str],
     prompts: list[PromptItem],
-    sampling_mode: str,
 ) -> None:
-    with st.spinner("Saving recording..."):
-        saved = storage.save_recording(
+    with st.spinner("جاري حفظ التسجيل..."):
+        storage.save_recording(
             wav_bytes=pending.wav_bytes,
             prompt_id=prompt.prompt_id,
             sentence=prompt.prompt_text,
@@ -83,16 +82,14 @@ def _save_and_advance(
         )
     counts[prompt.prompt_id] += 1
     st.session_state.session_saved_count = st.session_state.get("session_saved_count", 0) + 1
-    st.session_state.last_saved_msg = (
-        f"Saved `{saved.audio_filename}` ({pending.duration_sec:.1f}s) to {saved.storage_mode}."
-    )
-    _pick_new_prompt(prompts, counts, sampling_mode)
+    st.session_state.last_saved_msg = "✅ تم حفظ التسجيل بنجاح! شكراً لمشاركتك."
+    _pick_new_prompt(prompts, counts)
     st.rerun()
 
 
 def main() -> None:
     st.set_page_config(
-        page_title="Egyptian Arabic Voice Recorder",
+        page_title="مسجل الصوت المصري",
         page_icon="🎙️",
         layout="centered",
     )
@@ -100,6 +97,14 @@ def main() -> None:
     st.markdown(
         """
         <style>
+        .stApp, [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {
+            direction: rtl;
+            text-align: right;
+        }
+        div[data-testid="stRadio"] > div {
+            direction: rtl;
+            justify-content: flex-start;
+        }
         .prompt-card {
             direction: rtl;
             text-align: center;
@@ -120,20 +125,20 @@ def main() -> None:
             }
         }
         .privacy-note {
-            font-size: 0.88rem;
-            opacity: 0.8;
+            font-size: 0.92rem;
+            opacity: 0.85;
             text-align: center;
-            margin-bottom: 10px;
+            margin-bottom: 12px;
         }
         </style>
         """,
         unsafe_allow_html=True,
     )
 
-    st.title("🎙️ Anonymous Egyptian Voice Recorder")
+    st.title("🎙️ مسجل الصوت المصري")
     st.markdown(
         '<div class="privacy-note">'
-        "No sign-in and no personal data collected — only the audio clip, timestamp, age group tag, and random ID are saved."
+        "لا يلزم تسجيل دخول ولا يتم جمع أي بيانات شخصية — يتم حفظ الصوت والفئة العمرية فقط."
         "</div>",
         unsafe_allow_html=True,
     )
@@ -143,7 +148,7 @@ def main() -> None:
     counts = _refresh_counts(storage)
 
     selected_age_group: str | None = st.radio(
-        "Age group (anonymous — stored in the clip ID for dataset analysis)",
+        "اختر الفئة العمرية (مجهول تماماً — لتحليل البيانات فقط):",
         options=list(AGE_GROUPS.keys()),
         index=None,
         horizontal=True,
@@ -151,44 +156,16 @@ def main() -> None:
     )
 
     with st.sidebar:
-        st.header("Recording Settings")
-        duration_sec = st.select_slider(
-            "Auto-stop duration (seconds)",
-            options=[3.0, 3.5, 4.0],
-            value=4.0,
-        )
-        sampling_mode = st.radio(
-            "Sentence selection",
-            options=["balanced_random", "pure_random"],
-            format_func=lambda m: (
-                "Balanced Random (prioritizes unrecorded)"
-                if m == "balanced_random"
-                else "Pure Random"
-            ),
-            index=0,
-        )
-        auto_save = st.checkbox(
-            "Auto-save & advance after recording",
-            value=False,
-            help="When enabled, valid clips upload automatically and jump to the next sentence.",
-        )
-        use_fallback_mic = st.checkbox(
-            "Use manual Start/Stop mic fallback",
-            value=False,
-            help="Enable if your browser blocks the timed recorder microphone permission.",
-        )
-
-        st.divider()
+        st.header("إحصائيات المساهمة")
         session_saved = st.session_state.get("session_saved_count", 0)
         covered_prompts = sum(1 for p in prompts if counts.get(p.prompt_id, 0) > 0)
-        st.metric("Saved in this session", session_saved)
-        st.metric("Sentences covered", f"{covered_prompts} / {len(prompts)}")
-        st.caption(f"Storage mode: `{storage.mode_name}`")
+        st.metric("تسجيلاتك في هذه الجلسة", session_saved)
+        st.metric("الجمل المسجلة", f"{covered_prompts} / {len(prompts)}")
         if storage_notice:
             st.info(storage_notice)
 
     if "current_prompt" not in st.session_state:
-        _pick_new_prompt(prompts, counts, sampling_mode)
+        _pick_new_prompt(prompts, counts)
 
     prompt: PromptItem = st.session_state.current_prompt
 
@@ -199,87 +176,58 @@ def main() -> None:
 
     col_skip, col_info = st.columns([1, 2])
     with col_skip:
-        if st.button("🔀 Skip / New Sentence", use_container_width=True):
-            _pick_new_prompt(prompts, counts, sampling_mode)
+        if st.button("🔀 جملة أخرى", use_container_width=True):
+            _pick_new_prompt(prompts, counts)
             st.rerun()
     with col_info:
         existing_n = counts.get(prompt.prompt_id, 0)
-        st.caption(
-            f"Prompt ID: `{prompt.prompt_id}` · Category: `{prompt.category}` · Existing takes: **{existing_n}**"
-        )
+        st.caption(f"عدد التسجيلات السابقة لهذه الجملة: **{existing_n}**")
 
     if st.session_state.get("last_saved_msg"):
         st.success(st.session_state.pop("last_saved_msg"))
 
     if selected_age_group is None:
-        st.info("👆 Select your age group above to enable recording (stays selected for your session).")
+        st.info("👆 اختر الفئة العمرية بالأعلى أولاً لتفعيل أزرار التسجيل (تظل محفوظة طوال الجلسة).")
         return
 
-    # Capture audio either via timed auto-stop component or standard manual mic input.
-    if not use_fallback_mic:
-        capture = timed_recorder(
-            prompt_id=prompt.prompt_id,
-            duration_sec=duration_sec,
-            key=f"rec_{prompt.prompt_id}",
-        )
-        if isinstance(capture, dict) and capture.get("wav_b64"):
-            capture_id = capture.get("capture_id")
-            if capture_id != st.session_state.get("last_processed_capture_id"):
-                st.session_state.last_processed_capture_id = capture_id
-                try:
-                    processed = decode_base64_wav(capture["wav_b64"])
-                    st.session_state.pending_audio = processed
-                except Exception as exc:
-                    st.error(f"Could not decode recording: {exc}")
-                    st.session_state.pending_audio = None
-    else:
-        uploaded_mic = st.audio_input(
-            "Record the sentence manually, then click Stop",
-            key=f"fallback_mic_{prompt.prompt_id}",
-        )
-        if uploaded_mic is not None:
-            raw_bytes = uploaded_mic.getvalue()
-            capture_id = f"fb_{prompt.prompt_id}_{len(raw_bytes)}"
-            if capture_id != st.session_state.get("last_processed_capture_id"):
-                st.session_state.last_processed_capture_id = capture_id
-                try:
-                    st.session_state.pending_audio = normalize_wav_bytes(raw_bytes)
-                except Exception as exc:
-                    st.error(f"Could not read audio: {exc}")
-                    st.session_state.pending_audio = None
+    capture = timed_recorder(
+        prompt_id=prompt.prompt_id,
+        max_duration_sec=30.0,
+        key=f"rec_{prompt.prompt_id}",
+    )
+    if isinstance(capture, dict) and capture.get("wav_b64"):
+        capture_id = capture.get("capture_id")
+        if capture_id != st.session_state.get("last_processed_capture_id"):
+            st.session_state.last_processed_capture_id = capture_id
+            try:
+                st.session_state.pending_audio = decode_base64_wav(capture["wav_b64"])
+            except Exception as exc:
+                st.error(f"تعذر قراءة التسجيل: {exc}")
+                st.session_state.pending_audio = None
 
     pending = st.session_state.get("pending_audio")
     if pending is not None:
         if pending.is_too_short:
-            st.warning(f"Recording is very short ({pending.duration_sec:.2f}s). Please record again.")
+            st.warning(f"التسجيل قصير جداً ({pending.duration_sec:.2f} ثانية). من فضلك سجل مرة أخرى.")
         elif pending.is_too_quiet:
-            st.warning("Recording looks almost silent — check your microphone or speak closer.")
+            st.warning("الصوت منخفض جداً أو صامت — تأكد من الميكروفون واقترب قليلاً.")
         elif pending.is_clipped:
-            st.warning("Audio clipped slightly; consider speaking slightly softer or farther from the mic.")
-
-        is_valid = not pending.is_too_short and not pending.is_too_quiet
-
-        if auto_save and is_valid:
-            _save_and_advance(
-                storage, pending, prompt, selected_age_group, counts, prompts, sampling_mode
-            )
+            st.warning("الصوت مرتفع جداً وقد يحتوي على تشويش بسيط.")
 
         st.audio(pending.wav_bytes, format="audio/wav")
-        st.caption(
-            f"Format: 16,000 Hz · Mono · 16-bit PCM WAV · Duration: {pending.duration_sec:.2f}s · Age tag: `age{AGE_GROUPS[selected_age_group]}`"
-        )
+        st.caption(f"مدة التسجيل: {pending.duration_sec:.2f} ثانية")
 
         save_col, discard_col = st.columns([2, 1])
         with save_col:
-            if st.button("✅ Save & Next Sentence", type="primary", use_container_width=True):
+            if st.button("✅ حفظ والانتقال للجملة التالية", type="primary", use_container_width=True):
                 if pending.is_too_short:
-                    st.error("Clip is too short to save. Please re-record.")
+                    st.error("التسجيل قصير جداً للحفظ. من فضلك أعد التسجيل.")
                 else:
                     _save_and_advance(
-                        storage, pending, prompt, selected_age_group, counts, prompts, sampling_mode
+                        storage, pending, prompt, selected_age_group, counts, prompts
                     )
         with discard_col:
-            if st.button("🗑️ Discard", use_container_width=True):
+            if st.button("🗑️ حذف وإعادة التسجيل", use_container_width=True):
                 st.session_state.pending_audio = None
                 st.rerun()
 

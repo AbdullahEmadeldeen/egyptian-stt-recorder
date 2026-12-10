@@ -1,22 +1,23 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <style>
-    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif; }
     body {
       margin: 0;
       padding: 6px 2px;
       background: transparent;
       color: #111827;
+      direction: rtl;
     }
     .panel {
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 10px;
-      padding: 14px;
+      gap: 12px;
+      padding: 16px;
       border-radius: 14px;
       border: 1px solid rgba(148, 163, 184, 0.35);
       background: rgba(248, 250, 252, 0.92);
@@ -31,7 +32,7 @@
     }
     .controls {
       display: flex;
-      gap: 10px;
+      gap: 12px;
       align-items: center;
       justify-content: center;
       flex-wrap: wrap;
@@ -40,14 +41,14 @@
     button {
       border: none;
       border-radius: 999px;
-      padding: 12px 24px;
+      padding: 12px 26px;
       font-size: 16px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       transition: transform 0.08s ease, opacity 0.15s ease, background 0.15s ease;
     }
     button:active { transform: scale(0.98); }
-    button:disabled { opacity: 0.55; cursor: not-allowed; }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
     .btn-record {
       background: #ef4444;
       color: #ffffff;
@@ -58,34 +59,21 @@
       animation: pulse 1.1s infinite;
     }
     .btn-stop {
-      background: #334155;
+      background: #1e293b;
       color: #ffffff;
+      box-shadow: 0 4px 12px rgba(15, 23, 42, 0.2);
     }
     @keyframes pulse {
       0% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.55); }
       70% { box-shadow: 0 0 0 12px rgba(239, 68, 68, 0); }
       100% { box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
     }
-    .progress-wrap {
-      width: 100%;
-      max-width: 420px;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(148, 163, 184, 0.25);
-      overflow: hidden;
-    }
-    .progress-bar {
-      width: 0%;
-      height: 100%;
-      background: linear-gradient(90deg, #ef4444, #f97316);
-      transition: width 0.06s linear;
-    }
     .meter-wrap {
       width: 100%;
       max-width: 420px;
-      height: 6px;
+      height: 8px;
       border-radius: 999px;
-      background: rgba(148, 163, 184, 0.18);
+      background: rgba(148, 163, 184, 0.2);
       overflow: hidden;
     }
     .meter-bar {
@@ -95,40 +83,36 @@
       transition: width 0.05s linear;
     }
     .status {
-      font-size: 13px;
+      font-size: 14px;
       color: #475569;
       text-align: center;
-      min-height: 18px;
+      min-height: 20px;
     }
     .error {
       color: #dc2626;
-      font-weight: 500;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
   <div class="panel">
     <div class="controls">
-      <button id="recordBtn" class="btn-record">Record (4s)</button>
-      <button id="stopBtn" class="btn-stop" style="display:none;">Stop Early</button>
+      <button id="recordBtn" class="btn-record">🎙️ ابدأ التسجيل</button>
+      <button id="stopBtn" class="btn-stop" disabled>⏹️ إيقاف التسجيل</button>
     </div>
-    <div class="progress-wrap" aria-label="Recording timer">
-      <div id="progressBar" class="progress-bar"></div>
-    </div>
-    <div class="meter-wrap" aria-label="Microphone level">
+    <div class="meter-wrap" aria-label="مستوى الصوت">
       <div id="meterBar" class="meter-bar"></div>
     </div>
-    <div id="status" class="status">Click Record and read the sentence naturally.</div>
+    <div id="status" class="status">اضغط «ابدأ التسجيل» واقرأ الجملة بوضوح، ثم اضغط «إيقاف التسجيل».</div>
   </div>
 
   <script>
     const recordBtn = document.getElementById("recordBtn");
     const stopBtn = document.getElementById("stopBtn");
-    const progressBar = document.getElementById("progressBar");
     const meterBar = document.getElementById("meterBar");
     const statusEl = document.getElementById("status");
 
-    let durationSec = 4.0;
+    let maxDurationSec = 30.0;
     let currentPromptId = "";
     let isRecording = false;
     let audioCtx = null;
@@ -139,7 +123,7 @@
     let chunks = [];
     let startTimeMs = 0;
     let tickTimer = null;
-    let stopTimer = null;
+    let safetyTimer = null;
 
     function postToStreamlit(type, payload) {
       window.parent.postMessage({ isStreamlitMessage: true, type, ...payload }, "*");
@@ -184,8 +168,8 @@
       writeString(8, "WAVE");
       writeString(12, "fmt ");
       view.setUint32(16, 16, true);
-      view.setUint16(20, 1, true); // PCM
-      view.setUint16(22, 1, true); // Mono
+      view.setUint16(20, 1, true);
+      view.setUint16(22, 1, true);
       view.setUint32(24, sampleRate, true);
       view.setUint32(28, sampleRate * 2, true);
       view.setUint16(32, 2, true);
@@ -212,7 +196,7 @@
 
     function cleanupAudioGraph() {
       if (tickTimer) { clearInterval(tickTimer); tickTimer = null; }
-      if (stopTimer) { clearTimeout(stopTimer); stopTimer = null; }
+      if (safetyTimer) { clearTimeout(safetyTimer); safetyTimer = null; }
       if (processorNode) {
         try { processorNode.disconnect(); } catch (_) {}
         processorNode.onaudioprocess = null;
@@ -244,23 +228,22 @@
 
       recordBtn.disabled = false;
       recordBtn.classList.remove("recording");
-      recordBtn.textContent = `Re-record (${durationSec.toFixed(1).replace(/\.0$/, "")}s)`;
-      stopBtn.style.display = "none";
-      progressBar.style.width = "100%";
+      recordBtn.textContent = "🎙️ إعادة التسجيل";
+      stopBtn.disabled = true;
       meterBar.style.width = "0%";
 
       const merged = mergeFloat32(chunks);
       chunks = [];
       const actualDur = merged.length / sampleRate;
       if (merged.length === 0 || actualDur < 0.25) {
-        setStatus("No audio captured. Please try again.", true);
+        setStatus("لم يتم التقاط صوت كافٍ. حاول مرة أخرى.", true);
         return;
       }
 
       const wavBytes = encodeWav(merged, sampleRate);
       const b64 = uint8ToBase64(wavBytes);
       const captureId = `${currentPromptId}_${Date.now()}`;
-      setStatus(`Captured ${actualDur.toFixed(1)}s. Ready to review & save below.`);
+      setStatus(`تم تسجيل ${actualDur.toFixed(1)} ثانية. استمع ثم اضغط «حفظ» أو «حذف» بالأسفل.`);
       postToStreamlit("streamlit:setComponentValue", {
         value: {
           capture_id: captureId,
@@ -275,7 +258,7 @@
     async function startRecording() {
       if (isRecording) return;
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        setStatus("Microphone API unavailable in this browser/iframe. Use the fallback recorder below.", true);
+        setStatus("تعذر الوصول للميكروفون في هذا المتصفح.", true);
         return;
       }
 
@@ -319,16 +302,13 @@
         startTimeMs = performance.now();
         recordBtn.disabled = true;
         recordBtn.classList.add("recording");
-        recordBtn.textContent = "Recording...";
-        stopBtn.style.display = "inline-block";
-        progressBar.style.width = "0%";
+        recordBtn.textContent = "جاري التسجيل...";
+        stopBtn.disabled = false;
 
         const freqData = new Uint8Array(analyserNode.frequencyBinCount);
         tickTimer = setInterval(() => {
           if (!isRecording) return;
           const elapsedSec = (performance.now() - startTimeMs) / 1000;
-          const pct = Math.min(100, (elapsedSec / durationSec) * 100);
-          progressBar.style.width = `${pct}%`;
 
           if (analyserNode) {
             analyserNode.getByteTimeDomainData(freqData);
@@ -339,16 +319,15 @@
             }
             meterBar.style.width = `${Math.min(100, peak * 180)}%`;
           }
-          const remaining = Math.max(0, durationSec - elapsedSec);
-          setStatus(`Recording... ${remaining.toFixed(1)}s left`);
-        }, 50);
+          setStatus(`جاري التسجيل... ${elapsedSec.toFixed(1)} ثانية (اضغط «إيقاف التسجيل» عند الانتهاء)`);
+        }, 80);
 
-        stopTimer = setTimeout(() => {
+        safetyTimer = setTimeout(() => {
           finishRecording();
-        }, Math.round(durationSec * 1000));
+        }, Math.round(maxDurationSec * 1000));
       } catch (err) {
         cleanupAudioGraph();
-        setStatus(`Microphone permission denied or unavailable: ${err.message || err}`, true);
+        setStatus("تم رفض إذن الميكروفون أو غير متاح. يرجى السماح للمتصفح باستخدام الميكروفون.", true);
       }
     }
 
@@ -358,21 +337,19 @@
     window.addEventListener("message", (event) => {
       if (!event.data || event.data.type !== "streamlit:render") return;
       const args = event.data.args || {};
-      const nextDur = Number(args.duration_sec || 4.0);
+      maxDurationSec = Number(args.max_duration_sec || 30.0);
       const nextPromptId = String(args.prompt_id || "");
 
       if (nextPromptId !== currentPromptId) {
         currentPromptId = nextPromptId;
         if (!isRecording) {
-          progressBar.style.width = "0%";
           meterBar.style.width = "0%";
-          recordBtn.textContent = `Record (${nextDur.toFixed(1).replace(/\.0$/, "")}s)`;
-          setStatus("Click Record and read the sentence naturally.");
+          recordBtn.disabled = false;
+          stopBtn.disabled = true;
+          recordBtn.textContent = "🎙️ ابدأ التسجيل";
+          setStatus("اضغط «ابدأ التسجيل» واقرأ الجملة بوضوح، ثم اضغط «إيقاف التسجيل».");
         }
-      } else if (!isRecording && durationSec !== nextDur) {
-        recordBtn.textContent = `Record (${nextDur.toFixed(1).replace(/\.0$/, "")}s)`;
       }
-      durationSec = nextDur;
       updateHeight();
     });
 

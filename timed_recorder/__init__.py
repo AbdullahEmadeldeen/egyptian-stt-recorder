@@ -1,4 +1,4 @@
-"""Zero-build timed audio recorder component for Streamlit."""
+"""Zero-build manual Start/Stop audio recorder component for Streamlit."""
 
 from __future__ import annotations
 
@@ -16,13 +16,13 @@ _timed_recorder_func = components.declare_component(
 
 def timed_recorder(
     prompt_id: str,
-    duration_sec: float = 4.0,
+    max_duration_sec: float = 30.0,
     key: str | None = None,
 ) -> dict[str, Any] | None:
-    """Render a 1-click timed (3-4s auto-stop) microphone recorder."""
+    """Render manual Arabic Start/Stop microphone recorder."""
     return _timed_recorder_func(
         prompt_id=prompt_id,
-        duration_sec=float(duration_sec),
+        max_duration_sec=float(max_duration_sec),
         key=key,
         default=None,
     )

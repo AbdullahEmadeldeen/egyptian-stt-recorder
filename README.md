@@ -4,10 +4,11 @@ A minimal, anonymous Streamlit web app for collecting real Egyptian Arabic voice
 
 ## Features
 
+- **Full Arabic UI:** Simple, mobile-friendly RTL Arabic instructions so contributors can record naturally without confusion.
 - **Completely anonymous:** No sign-in, no names, no speaker IDs, no personal metadata collected.
-- **Anonymous age group selector:** Single-click age tag (`Younger (<20)`, `20`, `30`, `40`, `50`, `60+`) embedded directly in `recording_id` / `.wav` filenames (`{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav`) and `age_group` in `recordings.csv` for easy dataset stratification.
-- **3–4 second auto-stop recorder:** One click starts a timed recording (3.0s / 3.5s / 4.0s) with a live timer and level meter, encoding directly to 16 kHz mono 16-bit PCM `.wav` (plus a manual `st.audio_input` fallback toggle).
-- **Balanced random sentence viewer:** Prioritizes under-recorded sentences randomly and avoids repeating sentences within a session (with a Pure Random option and Skip button).
+- **Anonymous age group selector:** Single-click age tag (`أقل من 20`, `20`, `30`, `40`, `50`, `60+`) embedded directly in `recording_id` / `.wav` filenames (`{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav`) and `age_group` in `recordings.csv` for easy dataset stratification.
+- **Manual Start / Stop & Save / Discard:** Clear `ابدأ التسجيل` and `إيقاف التسجيل` buttons encoding directly to 16 kHz mono 16-bit PCM `.wav`, followed by playback preview with `حفظ والانتقال للجملة التالية` or `حذف وإعادة التسجيل`.
+- **Balanced random sentence viewer:** Always prioritizes under-recorded sentences randomly and avoids repeating sentences within a session, with a `جملة أخرى` skip button.
 - **Google Drive folder + CSV sync:** Saves `{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav` in your configured Drive folder (`1ArRAv2pTnX3ss3XzkTDjSrtBtww-vN5s`) and updates `recordings.csv` with `recording_id`, `age_group`, `date_utc`, `audio_filename`, `drive_file_id`, `prompt_id`, `sentence`, `category`, `duration_sec`, and `sample_rate_hz`.
 - **Local fallback:** If `.streamlit/secrets.toml` is not configured, saves locally under `local_recordings/` for easy testing.
 
