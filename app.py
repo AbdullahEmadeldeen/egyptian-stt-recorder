@@ -121,6 +121,44 @@ def main() -> None:
         audio {
             direction: ltr !important;
         }
+        div[data-testid="stAudioInput"] > div {
+            min-height: 76px !important;
+            padding: 10px 14px !important;
+            border: 2px solid rgba(239, 68, 68, 0.38) !important;
+            border-radius: 16px !important;
+            align-items: center !important;
+        }
+        button[data-testid="stAudioInputActionButton"] {
+            width: 56px !important;
+            height: 56px !important;
+            min-width: 56px !important;
+            min-height: 56px !important;
+            border-radius: 999px !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: transform 0.1s ease, box-shadow 0.15s ease !important;
+        }
+        button[data-testid="stAudioInputActionButton"][aria-label="Record"] {
+            background-color: #ef4444 !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 16px rgba(239, 68, 68, 0.42) !important;
+        }
+        button[data-testid="stAudioInputActionButton"][aria-label="Stop recording"] {
+            background-color: #b91c1c !important;
+            color: #ffffff !important;
+            box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25) !important;
+        }
+        button[data-testid="stAudioInputActionButton"][aria-label="Play"],
+        button[data-testid="stAudioInputActionButton"][aria-label="Pause"] {
+            background-color: #2563eb !important;
+            color: #ffffff !important;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.32) !important;
+        }
+        button[data-testid="stAudioInputActionButton"] svg {
+            width: 28px !important;
+            height: 28px !important;
+        }
         .privacy-note {
             font-size: 0.85rem;
             opacity: 0.82;
