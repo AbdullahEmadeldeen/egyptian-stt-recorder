@@ -1,4 +1,4 @@
-"""مسجل الصوت المصري المجهول — مرتبط بجوجل درايف."""
+"""مسجل الصوت المصري المجهول — متوافق مع الهاتف والكمبيوتر ومرتبط بجوجل درايف."""
 
 from __future__ import annotations
 
@@ -7,10 +7,9 @@ from pathlib import Path
 
 import streamlit as st
 
-from audio_utils import ProcessedAudio, decode_base64_wav
+from audio_utils import ProcessedAudio, normalize_wav_bytes
 from drive_storage import AGE_GROUPS, GoogleDriveStorage, LocalRecordingStorage, StorageBackend
 from prompts import PromptItem, load_prompts, select_next_prompt
-from timed_recorder import timed_recorder
 
 APP_DIR = Path(__file__).resolve().parent
 
@@ -58,8 +57,7 @@ def _pick_new_prompt(prompts: list[PromptItem], counts: Counter[str]) -> None:
     chosen = select_next_prompt(prompts, counts, session_seen_ids=seen, mode="balanced_random")
     seen.add(chosen.prompt_id)
     st.session_state.current_prompt = chosen
-    st.session_state.last_processed_capture_id = None
-    st.session_state.pending_audio = None
+    st.session_state.rec_nonce = st.session_state.get("rec_nonce", 0) + 1
 
 
 def _save_and_advance(
@@ -70,7 +68,7 @@ def _save_and_advance(
     counts: Counter[str],
     prompts: list[PromptItem],
 ) -> None:
-    with st.spinner("جاري حفظ التسجيل..."):
+    with st.spinner("جاري رفع وحفظ التسجيل..."):
         storage.save_recording(
             wav_bytes=pending.wav_bytes,
             prompt_id=prompt.prompt_id,
@@ -92,43 +90,75 @@ def main() -> None:
         page_title="مسجل الصوت المصري",
         page_icon="🎙️",
         layout="centered",
+        initial_sidebar_state="collapsed",
     )
 
     st.markdown(
         """
         <style>
-        .stApp, [data-testid="stAppViewContainer"], [data-testid="stSidebar"] {
+        .block-container {
+            padding-top: 0.75rem !important;
+            padding-bottom: 1.25rem !important;
+            max-width: 640px;
+        }
+        h1, .privacy-note,
+        div[data-testid="stMarkdownContainer"],
+        div[data-testid="stAlert"],
+        div[data-testid="stButtonGroup"],
+        div[data-testid="stCaptionContainer"],
+        div[data-testid="stAudioInput"] > label {
             direction: rtl;
             text-align: right;
         }
-        div[data-testid="stRadio"] > div {
-            direction: rtl;
-            justify-content: flex-start;
+        h1 {
+            text-align: center !important;
+            font-size: 1.5rem !important;
+            margin: 0 0 0.15rem 0 !important;
+            padding: 0 !important;
+        }
+        /* Keep audio waveform & playback timeline left-to-right on phones and Windows */
+        div[data-testid="stAudioInput"] > div,
+        audio {
+            direction: ltr !important;
+        }
+        .privacy-note {
+            font-size: 0.85rem;
+            opacity: 0.82;
+            text-align: center !important;
+            margin-bottom: 0.5rem;
         }
         .prompt-card {
             direction: rtl;
             text-align: center;
-            padding: 28px 20px;
-            margin: 12px 0 18px 0;
-            border-radius: 16px;
+            padding: 16px 14px;
+            margin: 6px 0 8px 0;
+            border-radius: 14px;
             border: 1px solid rgba(148, 163, 184, 0.35);
-            background: rgba(241, 245, 249, 0.75);
-            font-size: 2rem;
+            background: rgba(241, 245, 249, 0.8);
+            font-size: 1.7rem;
             font-weight: 700;
-            line-height: 1.55;
+            line-height: 1.5;
             color: #0f172a;
+        }
+        @media (max-width: 640px) {
+            .prompt-card {
+                font-size: 1.38rem;
+                padding: 14px 10px;
+            }
+            h1 {
+                font-size: 1.35rem !important;
+            }
         }
         @media (prefers-color-scheme: dark) {
             .prompt-card {
-                background: rgba(30, 41, 59, 0.75);
+                background: rgba(30, 41, 59, 0.8);
                 color: #f8fafc;
             }
         }
-        .privacy-note {
-            font-size: 0.92rem;
-            opacity: 0.85;
-            text-align: center;
-            margin-bottom: 12px;
+        div[data-testid="stButton"] button {
+            min-height: 44px;
+            font-size: 0.98rem;
+            font-weight: 600;
         }
         </style>
         """,
@@ -138,7 +168,7 @@ def main() -> None:
     st.title("🎙️ مسجل الصوت المصري")
     st.markdown(
         '<div class="privacy-note">'
-        "لا يلزم تسجيل دخول ولا يتم جمع أي بيانات شخصية — يتم حفظ الصوت والفئة العمرية فقط."
+        "مجهول تماماً بدون تسجيل دخول — يحفظ الصوت والفئة العمرية فقط."
         "</div>",
         unsafe_allow_html=True,
     )
@@ -147,11 +177,12 @@ def main() -> None:
     storage, storage_notice = get_storage()
     counts = _refresh_counts(storage)
 
-    selected_age_group: str | None = st.radio(
-        "اختر الفئة العمرية (مجهول تماماً — لتحليل البيانات فقط):",
+    selected_age_group: str | None = st.pills(
+        "اختر الفئة العمرية:",
         options=list(AGE_GROUPS.keys()),
-        index=None,
-        horizontal=True,
+        selection_mode="single",
+        default=None,
+        width="stretch",
         key="selected_age_group",
     )
 
@@ -168,68 +199,83 @@ def main() -> None:
         _pick_new_prompt(prompts, counts)
 
     prompt: PromptItem = st.session_state.current_prompt
+    rec_nonce: int = st.session_state.get("rec_nonce", 0)
 
     st.markdown(
         f'<div class="prompt-card" lang="ar" dir="rtl">{prompt.prompt_text}</div>',
         unsafe_allow_html=True,
     )
 
-    col_skip, col_info = st.columns([1, 2])
+    col_skip, col_info = st.columns([1, 1])
     with col_skip:
         if st.button("🔀 جملة أخرى", use_container_width=True):
             _pick_new_prompt(prompts, counts)
             st.rerun()
     with col_info:
         existing_n = counts.get(prompt.prompt_id, 0)
-        st.caption(f"عدد التسجيلات السابقة لهذه الجملة: **{existing_n}**")
+        st.caption(f"التسجيلات السابقة للجملة: **{existing_n}**")
 
     if st.session_state.get("last_saved_msg"):
         st.success(st.session_state.pop("last_saved_msg"))
 
     if selected_age_group is None:
-        st.info("👆 اختر الفئة العمرية بالأعلى أولاً لتفعيل أزرار التسجيل (تظل محفوظة طوال الجلسة).")
+        st.info("👆 اختر الفئة العمرية بالأعلى أولاً لتفعيل التسجيل.")
         return
 
-    capture = timed_recorder(
-        prompt_id=prompt.prompt_id,
-        max_duration_sec=30.0,
-        key=f"rec_{prompt.prompt_id}",
+    audio_file = st.audio_input(
+        "1️⃣ اضغط الميكروفون للتسجيل · 2️⃣ اضغط إيقاف · 3️⃣ اضغط حفظ أو حذف",
+        sample_rate=16000,
+        key=f"mic_{prompt.prompt_id}_{rec_nonce}",
     )
-    if isinstance(capture, dict) and capture.get("wav_b64"):
-        capture_id = capture.get("capture_id")
-        if capture_id != st.session_state.get("last_processed_capture_id"):
-            st.session_state.last_processed_capture_id = capture_id
-            try:
-                st.session_state.pending_audio = decode_base64_wav(capture["wav_b64"])
-            except Exception as exc:
-                st.error(f"تعذر قراءة التسجيل: {exc}")
-                st.session_state.pending_audio = None
 
-    pending = st.session_state.get("pending_audio")
+    pending: ProcessedAudio | None = None
+    decode_error: str | None = None
+    if audio_file is not None:
+        try:
+            pending = normalize_wav_bytes(audio_file.getvalue())
+        except Exception as exc:
+            decode_error = str(exc)
+
+    save_col, discard_col = st.columns(2)
+    with save_col:
+        save_clicked = st.button(
+            "✅ حفظ والانتقال للجملة التالية",
+            type="primary",
+            disabled=(pending is None),
+            use_container_width=True,
+        )
+    with discard_col:
+        discard_clicked = st.button(
+            "🗑️ حذف وإعادة التسجيل",
+            disabled=(audio_file is None),
+            use_container_width=True,
+        )
+
+    if discard_clicked:
+        st.session_state.rec_nonce = rec_nonce + 1
+        st.rerun()
+
+    if decode_error:
+        st.error(f"تعذر قراءة التسجيل ({decode_error}). اضغط حذف وحاول مرة أخرى.")
+        return
+
     if pending is not None:
+        if save_clicked:
+            if pending.is_too_short:
+                st.error("التسجيل قصير جداً للحفظ. من فضلك أعد التسجيل.")
+            else:
+                _save_and_advance(
+                    storage, pending, prompt, selected_age_group, counts, prompts
+                )
+
         if pending.is_too_short:
-            st.warning(f"التسجيل قصير جداً ({pending.duration_sec:.2f} ثانية). من فضلك سجل مرة أخرى.")
+            st.warning(f"التسجيل قصير جداً ({pending.duration_sec:.2f} ثانية). يفضل إعادة التسجيل.")
         elif pending.is_too_quiet:
             st.warning("الصوت منخفض جداً أو صامت — تأكد من الميكروفون واقترب قليلاً.")
         elif pending.is_clipped:
             st.warning("الصوت مرتفع جداً وقد يحتوي على تشويش بسيط.")
-
-        st.audio(pending.wav_bytes, format="audio/wav")
-        st.caption(f"مدة التسجيل: {pending.duration_sec:.2f} ثانية")
-
-        save_col, discard_col = st.columns([2, 1])
-        with save_col:
-            if st.button("✅ حفظ والانتقال للجملة التالية", type="primary", use_container_width=True):
-                if pending.is_too_short:
-                    st.error("التسجيل قصير جداً للحفظ. من فضلك أعد التسجيل.")
-                else:
-                    _save_and_advance(
-                        storage, pending, prompt, selected_age_group, counts, prompts
-                    )
-        with discard_col:
-            if st.button("🗑️ حذف وإعادة التسجيل", use_container_width=True):
-                st.session_state.pending_audio = None
-                st.rerun()
+        else:
+            st.caption(f"مدة التسجيل: {pending.duration_sec:.2f} ثانية — جاهز للحفظ.")
 
 
 if __name__ == "__main__":

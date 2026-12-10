@@ -4,10 +4,10 @@ A minimal, anonymous Streamlit web app for collecting real Egyptian Arabic voice
 
 ## Features
 
-- **Full Arabic UI:** Simple, mobile-friendly RTL Arabic instructions so contributors can record naturally without confusion.
+- **Mobile-first Arabic RTL UI:** Responsive layout with native `st.audio_input` (no nested iframe mic issues on iOS Safari / Android Chrome) and touch-friendly buttons.
 - **Completely anonymous:** No sign-in, no names, no speaker IDs, no personal metadata collected.
-- **Anonymous age group selector:** Single-click age tag (`أقل من 20`, `20`, `30`, `40`, `50`, `60+`) embedded directly in `recording_id` / `.wav` filenames (`{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav`) and `age_group` in `recordings.csv` for easy dataset stratification.
-- **Manual Start / Stop & Save / Discard:** Clear `ابدأ التسجيل` and `إيقاف التسجيل` buttons encoding directly to 16 kHz mono 16-bit PCM `.wav`, followed by playback preview with `حفظ والانتقال للجملة التالية` or `حذف وإعادة التسجيل`.
+- **Anonymous age group selector:** Single-tap age pills (`أقل من 20`, `20`, `30`, `40`, `50`, `60+`) embedded directly in `recording_id` / `.wav` filenames (`{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav`) and `age_group` in `recordings.csv` for easy dataset stratification.
+- **Manual Start / Stop & Save / Discard:** Native mobile-compatible Start/Stop recording at 16 kHz normalized to 16 kHz mono 16-bit PCM `.wav`, followed by playback and explicit `حفظ والانتقال للجملة التالية` or `حذف وإعادة التسجيل`.
 - **Balanced random sentence viewer:** Always prioritizes under-recorded sentences randomly and avoids repeating sentences within a session, with a `جملة أخرى` skip button.
 - **Google Drive folder + CSV sync:** Saves `{YYYYMMDD_HHMMSS}_age{tag}_{uid}.wav` in your configured Drive folder (`1ArRAv2pTnX3ss3XzkTDjSrtBtww-vN5s`) and updates `recordings.csv` with `recording_id`, `age_group`, `date_utc`, `audio_filename`, `drive_file_id`, `prompt_id`, `sentence`, `category`, `duration_sec`, and `sample_rate_hz`.
 - **Local fallback:** If `.streamlit/secrets.toml` is not configured, saves locally under `local_recordings/` for easy testing.
